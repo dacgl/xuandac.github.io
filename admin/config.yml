@@ -1,0 +1,103 @@
+
+backend:
+  name: turbo-github
+  turbo_site_id: e2d927e8-ca71-4633-bc8c-3c3632b171e7
+  branch: new-branch
+
+# Ngôn ngữ quản trị
+locale: vi
+
+# Nơi lưu ảnh tải lên GitHub
+media_folder: "images/uploads"
+public_folder: "/xuandac.github.io/images/uploads"
+
+# Chế độ lưu trực tiếp vào nhánh thử nghiệm
+publish_mode: simple
+
+# Quản lý nội dung website Xuân Đắc
+collections:
+
+  # 1. Tin tức và hoạt động
+  - name: "news"
+    label: "Tin tức và hoạt động"
+    label_singular: "Bài viết"
+    folder: "content/news"
+    create: true
+    extension: "md"
+    format: "frontmatter"
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - label: "Tiêu đề"
+        name: "title"
+        widget: "string"
+      - label: "Ngày đăng"
+        name: "date"
+        widget: "datetime"
+      - label: "Ảnh đại diện"
+        name: "image"
+        widget: "image"
+        required: false
+      - label: "Nội dung"
+        name: "body"
+        widget: "markdown"
+
+  # 2. Thư viện hình ảnh
+  - name: "gallery"
+    label: "Thư viện hình ảnh"
+    label_singular: "Hình ảnh"
+    folder: "content/gallery"
+    create: true
+    extension: "md"
+    fields:
+      - label: "Tên hình ảnh"
+        name: "title"
+        widget: "string"
+      - label: "Ảnh"
+        name: "image"
+        widget: "image"
+      - label: "Chú thích"
+        name: "caption"
+        widget: "string"
+        required: false
+      - label: "Ngày hoạt động"
+        name: "date"
+        widget: "datetime"
+        required: false
+
+  # 3. Video hoạt động
+  - name: "videos"
+    label: "Video"
+    label_singular: "Video"
+    folder: "content/videos"
+    create: true
+    extension: "md"
+    fields:
+      - label: "Tiêu đề video"
+        name: "title"
+        widget: "string"
+      - label: "Đường dẫn video"
+        name: "video_url"
+        widget: "string"
+      - label: "Ảnh đại diện"
+        name: "thumbnail"
+        widget: "image"
+        required: false
+      - label: "Mô tả"
+        name: "body"
+        widget: "text"
+        required: false
+
+  # 4. Nội dung giới thiệu
+  - name: "pages"
+    label: "Trang giới thiệu"
+    files:
+      - name: "about"
+        label: "Giới thiệu đơn vị"
+        file: "content/pages/about.md"
+        fields:
+          - label: "Tiêu đề"
+            name: "title"
+            widget: "string"
+          - label: "Nội dung"
+            name: "body"
+            widget: "markdown"
